@@ -1,0 +1,22 @@
+NETWORK REROUTING UPLINK POLICIES
+================================
+
+1. WAN CAPACITY POLICY
+   - Each WAN can handle maximum 20 devices
+   - When a WAN exceeds 20 devices, reroute ONLY excess devices
+   - Excess = devices beyond the 20-device limit
+
+2. DOWN WAN POLICY
+   - When a WAN is down (status != "active"):
+     * Only reroute EXCESS devices (beyond 20)
+     * Keep first 20 devices on the down WAN
+     * Move excess to available WANs
+
+3. WAN CREATION POLICY
+   - If ALL WANs exceed 20 devices:
+     * Create WAN3 (or next available WAN)
+     * Reroute excess devices to new WAN
+
+4. DEVICE DISTRIBUTION
+   - Always distribute excess devices EQUALLY across available WANs
+   - Round-robin distribution for fairness

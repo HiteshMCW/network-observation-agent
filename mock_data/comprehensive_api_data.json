@@ -1,0 +1,242 @@
+{
+  "organizations": [
+    {
+      "id": "123456",
+      "name": "Test Organization",
+      "url": "https://n123.meraki.com/Test-Organization/o/123456/manage/organization/overview",
+      "api": {
+        "enabled": true
+      }
+    }
+  ],
+  "networks": [
+    {
+      "id": "L_123456789",
+      "name": "Test Network",
+      "organizationId": "123456",
+      "type": "combined",
+      "tags": ["test"],
+      "timeZone": "America/Los_Angeles",
+      "url": "https://n123.meraki.com/Test-Organization/n/123456789/manage/usage/overview"
+    }
+  ],
+  "uplink_statuses": [
+    {
+      "networkId": "L_123456789",
+      "serial": "Q2XX-1234-5678",
+      "uplink": "wan1",
+      "status": "active",
+      "ip": "192.168.1.1",
+      "dns": "8.8.8.8"
+    },
+    {
+      "networkId": "L_123456789",
+      "serial": "Q2XX-1234-5678",
+      "uplink": "wan2",
+      "status": "active",
+      "ip": "192.168.2.1",
+      "dns": "8.8.4.4"
+    },
+    {
+      "networkId": "L_123456789",
+      "serial": "Q2XX-1234-5678",
+      "uplink": "wan3",
+      "status": "active",
+      "ip": "192.168.3.1",
+      "dns": "1.1.1.1"
+    },
+    {
+      "networkId": "L_123456789",
+      "serial": "Q2XX-1234-5678",
+      "uplink": "wan4",
+      "status": "active",
+      "ip": "192.168.4.1",
+      "dns": "1.0.0.1"
+    }
+  ],
+  "network_settings": {
+    "subnet": "192.168.1.0/24",
+    "gatewayIp": "192.168.1.1",
+    "dns1": "8.8.8.8",
+    "dns2": "8.8.4.4",
+    "lan1": {
+      "subnet": "192.168.1.0/24",
+      "gatewayIp": "192.168.1.1",
+      "dns1": "8.8.8.8",
+      "dns2": "8.8.4.4"
+    },
+    "lan2": {
+      "subnet": "192.168.2.0/24",
+      "gatewayIp": "192.168.2.1",
+      "dns1": "8.8.4.4",
+      "dns2": "8.8.8.8"
+    },
+    "wan1": {
+      "redundancyMode": "primary",
+      "enabled": true
+    },
+    "wan2": {
+      "redundancyMode": "backup",
+      "enabled": true
+    },
+    "dynamicDns": {
+      "enabled": true,
+      "username": "test",
+      "password": "test"
+    }
+  },
+  "traffic": {
+    "applications": [
+      {
+        "application": "Netflix",
+        "destination": "Netflix",
+        "protocol": "tcp",
+        "port": "443",
+        "recv": 1500000000,
+        "sent": 500000000
+      },
+      {
+        "application": "YouTube",
+        "destination": "YouTube",
+        "protocol": "tcp",
+        "port": "443",
+        "recv": 2000000000,
+        "sent": 100000000
+      }
+    ],
+    "clients": [
+      {
+        "mac": "00:11:22:33:44:55",
+        "ip": "192.168.1.100",
+        "hostname": "client1",
+        "recv": 500000000,
+        "sent": 100000000
+      }
+    ]
+  },
+  "vpn_stats": {
+    "users": [
+      {
+        "username": "testuser",
+        "status": "connected",
+        "loginTime": "2024-01-01T10:00:00Z",
+        "clientIp": "192.168.1.100",
+        "publicIp": "203.0.113.1"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "12345",
+      "networkId": "L_123456789",
+      "deviceSerial": "Q2XX-1234-5678",
+      "occurredAt": "2024-01-01T10:00:00Z",
+      "eventType": "vpn_connection",
+      "description": "VPN connection established",
+      "category": "VPN"
+    },
+    {
+      "id": "12346",
+      "networkId": "L_123456789",
+      "deviceSerial": "Q2XX-1234-5678",
+      "occurredAt": "2024-01-01T11:00:00Z",
+      "eventType": "uplink_change",
+      "description": "WAN2 became primary",
+      "category": "Uplink"
+    }
+  ],
+  "clients": [
+    {
+      "id": "12345678",
+      "mac": "00:11:22:33:44:55",
+      "description": "Test Client",
+      "ip": "192.168.1.100",
+      "vlan": 1,
+      "switchport": "1",
+      "ssid": "TestWiFi",
+      "usage": {
+        "sent": 100000000,
+        "recv": 500000000
+      },
+      "status": "Online",
+      "firstSeen": "2024-01-01T00:00:00Z",
+      "lastSeen": "2024-01-01T12:00:00Z"
+    }
+  ],
+  "device_latency": [
+    {
+      "ts": "2024-01-01T10:00:00Z",
+      "lossPercent": 0.1,
+      "latencyMs": 10.5
+    },
+    {
+      "ts": "2024-01-01T11:00:00Z",
+      "lossPercent": 0.0,
+      "latencyMs": 8.2
+    }
+  ],
+  "connectivity_destinations": [
+    {
+      "id": "1",
+      "dest": "8.8.8.8",
+      "port": 53,
+      "protocol": "udp",
+      "description": "Google DNS",
+      "probeMode": "udp"
+    },
+    {
+      "id": "2",
+      "dest": "1.1.1.1",
+      "port": 53,
+      "protocol": "udp",
+      "description": "Cloudflare DNS",
+      "probeMode": "udp"
+    }
+  ],
+  "group_policies": [
+    {
+      "groupPolicyId": "1",
+      "name": "Default",
+      "assignedVLANIds": [1],
+      "scheduling": {
+        "enabled": false
+      },
+      "bandwidth": {
+        "limits": {
+          "down": 10000,
+          "up": 5000
+        }
+      }
+    }
+  ],
+  "access_control_lists": [
+    {
+      "comment": "Allow all outbound traffic",
+      "policy": "allow",
+      "protocol": "tcp",
+      "destPort": "Any",
+      "destCidr": "Any",
+      "srcPort": "Any",
+      "srcCidr": "Any",
+      "syslogEnabled": false
+    }
+  ],
+  "login_security": {
+    "enforceStrongPasswords": true,
+    "twoFactorAuthEnabled": true,
+    "sessionTimeoutMinutes": 480,
+    "loginLockoutThreshold": 5,
+    "loginLockoutDurationMinutes": 15
+  },
+  "security_intrusion": {
+    "mode": "detection",
+    "rules": [
+      {
+        "ruleId": "1",
+        "signature": "ET DROP",
+        "message": "Suspicious activity detected",
+        "action": "log"
+      }
+    ]
+  }
+}

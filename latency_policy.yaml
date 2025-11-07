@@ -1,0 +1,11 @@
+latency_thresholds:
+  critical: 150  # ms
+  high: 100      # ms
+  medium: 70     # ms
+  low: 0         # ms
+
+rerouting_rules:
+  critical: 3    # Use 3 WANs
+  high: 2        # Use 2 WANs
+  medium: 2      # Use 2 WANs
+  low: 0         # No action
